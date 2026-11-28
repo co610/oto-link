@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ライブを探す・告知する - OTO LINK</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -476,19 +475,9 @@ function getPosterMarkup(userId) {
   return `<a class="live-author-link" href="${profileUrl}">${escapeHtml(profile.name || "プロフィールを見る")}</a>`;
 }
 
-async function renderHeaderAccount() {
-  const account = document.getElementById("headerAccount");
-
-  await window.OTOAuth.ready;
-  currentUser = await window.OTOAuth.getCurrentUser();
-  currentUserId = currentUser?.id || null;
-
+/* 告知ボタンのログイン状態による切り替え */
+function updatePostCta() {
   if (!currentUser) {
-    account.innerHTML = `
-      <a href="login.html">ログイン</a>
-      <a href="signup.html">新規登録</a>
-    `;
-
     postCta.href = "login.html?returnTo=live-create.html";
     postCta.textContent = "ログインして告知する →";
     postNote.textContent =
@@ -496,40 +485,6 @@ async function renderHeaderAccount() {
 
     return;
   }
-
-  let displayName =
-    currentUser.user_metadata?.name ||
-    currentUser.user_metadata?.display_name ||
-    currentUser.email ||
-    "マイページ";
-
-  const profileResult = await window.OTO_SUPABASE
-    .from("profiles")
-    .select("id, data")
-    .eq("id", currentUser.id)
-    .maybeSingle();
-
-  if (!profileResult.error && profileResult.data?.data?.name) {
-    displayName = profileResult.data.data.name;
-  }
-
-  account.innerHTML = `
-    <a href="profile.html">${escapeHtml(displayName)}</a>
-    <button type="button" id="logoutButton" class="logout-button">ログアウト</button>
-  `;
-
-  document.getElementById("logoutButton").addEventListener(
-    "click",
-    async function() {
-      try {
-        await window.OTOAuth.logout();
-        window.location.href = "index.html";
-      } catch (error) {
-        console.error("ログアウトエラー:", error);
-        alert("ログアウトできませんでした。もう一度お試しください。");
-      }
-    }
-  );
 
   postCta.href = "live-create.html";
   postCta.textContent = "ライブを告知する →";
@@ -916,7 +871,12 @@ searchInput.addEventListener("input", resetAndDisplayLives);
 async function initLivePage() {
   try {
     await window.OTOAuth.ready;
-    await renderHeaderAccount();
+
+    currentUser = await window.OTOAuth.getCurrentUser();
+    currentUserId = currentUser?.id || null;
+
+    updatePostCta();
+
     await loadLivePosts();
     displayLives();
   } catch (error) {
