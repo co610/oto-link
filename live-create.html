@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ライブを告知する - OTO LINK</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -316,60 +315,6 @@ function normalizeOptionalTime(value, label) {
 
   return String(hours).padStart(2, "0") + ":" +
     String(minutes).padStart(2, "0");
-}
-
-/* ヘッダーのログイン表示 */
-async function renderHeaderAccount() {
-  const area = document.getElementById("headerAccount");
-
-  if (!area) return;
-
-  const user = await window.OTOAuth.getCurrentUser();
-
-  if (user) {
-    let userName = "プロフィール未設定";
-
-    const profileResult = await window.OTO_SUPABASE
-      .from("profiles")
-      .select("id, data")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (
-      !profileResult.error &&
-      profileResult.data?.data?.name
-    ) {
-      userName = profileResult.data.data.name;
-    } else {
-      userName =
-        user.user_metadata?.name ||
-        user.user_metadata?.display_name ||
-        user.email ||
-        userName;
-    }
-
-    area.innerHTML = `
-      <a href="profile.html">${escapeHtml(userName)}</a>
-      <button type="button" id="logoutButton" class="logout-button">ログアウト</button>
-    `;
-
-    document.getElementById("logoutButton")
-      .addEventListener("click", async function() {
-        try {
-          await window.OTOAuth.logout();
-          window.location.href = "index.html";
-        } catch (error) {
-          console.error("ログアウトエラー:", error);
-          alert("ログアウトできませんでした。もう一度お試しください。");
-        }
-      });
-
-  } else {
-    area.innerHTML = `
-      <a href="login.html?returnTo=live-create.html">ログイン</a>
-      <a href="signup.html">新規登録</a>
-    `;
-  }
 }
 
 /* ログインしていない場合 */
@@ -900,8 +845,6 @@ function makeId() {
 async function initializeLiveCreate() {
   try {
     await window.OTOAuth.ready;
-
-    await renderHeaderAccount();
 
     const currentUser = await window.OTOAuth.getCurrentUser();
 
