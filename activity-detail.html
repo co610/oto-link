@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>活動の詳細 - OTO LINK</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -499,9 +498,11 @@ function compressImage(file) {
   });
 }
 
+/* ファイル名を英数字に変換して、StorageのInvalid keyを防ぐ */
 function safeFileName(name) {
-  return String(name || "media")
-    .replace(/[^\w.\-()\u3040-\u30ff\u4e00-\u9faf]/g, "_");
+  const match = String(name || "").match(/\.([a-zA-Z0-9]{1,10})$/);
+  const extension = match ? "." + match[1].toLowerCase() : "";
+  return "upload" + extension;
 }
 
 async function uploadActivityMedia(userId, postId, file, kind) {
