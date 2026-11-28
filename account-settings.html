@@ -4,25 +4,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アカウント設定 - OTO LINK</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="OTO LINKのアカウント設定">
+  <title>アカウント設定 | OTO LINK</title>
+
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <style>
     .account-settings {
-      width: min(600px, calc(100% - 40px));
+      width: min(700px, calc(100% - 40px));
       margin: 45px auto 80px;
     }
 
-    .settings-card {
+    .settings-header {
+      margin-bottom: 30px;
+    }
+
+    .settings-header h1 {
+      margin-bottom: 10px;
+    }
+
+    .settings-section {
+      padding: 30px;
+      margin-bottom: 25px;
       background: #fff;
       border: 1px solid #e5e5e5;
       border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
     }
 
-    .settings-card h2 {
+    .settings-section h2 {
       margin: 0 0 10px;
       font-size: 21px;
     }
@@ -30,45 +41,38 @@
     .settings-description {
       color: #666;
       font-size: 14px;
-      line-height: 1.8;
-      margin-bottom: 28px;
+      line-height: 1.7;
+      margin-bottom: 25px;
     }
 
-    .settings-form {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .settings-form-group {
+      margin-bottom: 20px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .form-group label {
-      font-size: 14px;
+    .settings-form-group label {
+      display: block;
+      margin-bottom: 8px;
       font-weight: 600;
+      font-size: 14px;
     }
 
-    .form-group input {
+    .settings-form-group input {
       width: 100%;
       box-sizing: border-box;
       padding: 13px 14px;
-      border: 1px solid #d8d8d8;
+      border: 1px solid #ccc;
       border-radius: 7px;
-      font-size: 15px;
+      font-size: 16px;
     }
 
-    .form-group input:focus {
+    .settings-form-group input:focus {
       outline: none;
       border-color: #333;
     }
 
-    .settings-button {
+    .settings-submit {
       width: 100%;
       padding: 14px;
-      margin-top: 8px;
       border: none;
       border-radius: 7px;
       background: #222;
@@ -78,27 +82,28 @@
       cursor: pointer;
     }
 
-    .settings-button:hover {
+    .settings-submit:hover {
       background: #444;
     }
 
-    .settings-button:disabled {
-      background: #999;
+    .settings-submit:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
     .settings-message {
       display: none;
-      padding: 12px 14px;
+      margin-top: 18px;
+      padding: 13px;
       border-radius: 7px;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.6;
     }
 
     .settings-message.success {
       display: block;
-      background: #edf8ef;
-      color: #236b32;
+      background: #eaf7ee;
+      color: #216b38;
     }
 
     .settings-message.error {
@@ -109,10 +114,10 @@
 
     .settings-back {
       display: inline-block;
-      margin-top: 24px;
-      color: #555;
-      font-size: 14px;
+      margin-top: 25px;
+      color: #444;
       text-decoration: none;
+      font-size: 14px;
     }
 
     .settings-back:hover {
@@ -120,7 +125,7 @@
     }
 
     @media (max-width: 600px) {
-      .settings-card {
+      .settings-section {
         padding: 22px 18px;
       }
     }
@@ -129,44 +134,125 @@
 
 <body>
 
-  <!-- ヘッダー -->
-  <header>
-    <a href="index.html" class="logo">OTO LINK</a>
+<!-- ヘッダー -->
+<header>
+  <a href="index.html" class="logo">OTO LINK</a>
 
-    <nav class="global-nav">
-      <a href="index.html" class="global-home">ホーム</a>
+  <nav class="global-nav">
+    <a href="index.html" class="global-home">ホーム</a>
 
-      <details class="global-search-menu">
-        <summary>探す</summary>
-        <div class="global-search-dropdown">
-          <a href="bands.html">バンドを探す</a>
-          <a href="member.html">メンバーを探す</a>
-          <a href="live.html">ライブを探す</a>
-        </div>
-      </details>
+    <details class="global-search-menu">
+      <summary>
+        探す <span class="menu-chevron" aria-hidden="true">⌄</span>
+      </summary>
 
-      <a href="profile-list.html">プロフィール</a>
-      <a href="chat.html">チャット</a>
-    </nav>
+      <div class="global-search-panel">
 
-    <div class="header-account" id="headerAccount"></div>
-  </header>
+        <a href="bands.html" class="global-search-card">
+          <span class="global-search-icon" aria-hidden="true">01</span>
+          <span class="global-search-text">
+            <strong>音楽活動を探す</strong>
+            <small>いろいろな音楽活動を見つける</small>
+          </span>
+          <span class="global-search-arrow" aria-hidden="true">→</span>
+        </a>
 
-  <!-- ページタイトル -->
-  <section class="page-header">
+        <a href="member.html" class="global-search-card">
+          <span class="global-search-icon" aria-hidden="true">02</span>
+          <span class="global-search-text">
+            <strong>メンバー・協力者を探す</strong>
+            <small>一緒に活動する仲間を見つける</small>
+          </span>
+          <span class="global-search-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="live.html" class="global-search-card">
+          <span class="global-search-icon" aria-hidden="true">03</span>
+          <span class="global-search-text">
+            <strong>ライブを探す</strong>
+            <small>ライブや音楽イベントを見つける</small>
+          </span>
+          <span class="global-search-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="chat.html" class="global-search-card">
+          <span class="global-search-icon" aria-hidden="true">04</span>
+          <span class="global-search-text">
+            <strong>チャット</strong>
+            <small>音楽仲間と会話する</small>
+          </span>
+          <span class="global-search-arrow" aria-hidden="true">→</span>
+        </a>
+
+      </div>
+    </details>
+
+    <a href="profile-list.html">プロフィール</a>
+    <a href="chat.html">チャット</a>
+  </nav>
+
+  <div class="header-account" id="headerAccount">
+    <a href="login.html">ログイン</a>
+    <a href="signup.html">新規登録</a>
+  </div>
+</header>
+
+
+<!-- メイン -->
+<main class="account-settings">
+
+  <div class="settings-header">
     <h1>アカウント設定</h1>
-    <p>アカウント情報を管理できます。</p>
-  </section>
+    <p>アカウントに関する設定を変更できます。</p>
+  </div>
 
-  <!-- メイン -->
-  <main class="account-settings">
+  <section class="settings-section">
 
-    <section class="settings-card">
-      <h2>パスワード変更</h2>
+    <h2>パスワード変更</h2>
 
-      <p class="settings-description">
-        現在のパスワードを確認したうえで、新しいパスワードに変更します。
-      </p>
+    <p class="settings-description">
+      現在のパスワードを確認した後、新しいパスワードに変更します。
+    </p>
+
+    <form id="passwordChangeForm">
+
+      <div class="settings-form-group">
+        <label for="currentPassword">現在のパスワード</label>
+        <input
+          type="password"
+          id="currentPassword"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <div class="settings-form-group">
+        <label for="newPassword">新しいパスワード</label>
+        <input
+          type="password"
+          id="newPassword"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <div class="settings-form-group">
+        <label for="confirmPassword">新しいパスワード（確認）</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="settings-submit"
+        id="passwordSubmit"
+      >
+        パスワードを変更する
+      </button>
 
       <div
         id="settingsMessage"
@@ -175,257 +261,182 @@
         aria-live="polite"
       ></div>
 
-      <form id="passwordForm" class="settings-form">
+    </form>
 
-        <div class="form-group">
-          <label for="currentPassword">
-            現在のパスワード
-          </label>
-          <input
-            type="password"
-            id="currentPassword"
-            name="currentPassword"
-            autocomplete="current-password"
-            required
-          >
-        </div>
+  </section>
 
-        <div class="form-group">
-          <label for="newPassword">
-            新しいパスワード
-          </label>
-          <input
-            type="password"
-            id="newPassword"
-            name="newPassword"
-            autocomplete="new-password"
-            required
-          >
-        </div>
+  <a href="index.html" class="settings-back">
+    ← ホームに戻る
+  </a>
 
-        <div class="form-group">
-          <label for="confirmPassword">
-            新しいパスワード（確認）
-          </label>
-          <input
-            type="password"
-            id="confirmPassword"
-            name="confirmPassword"
-            autocomplete="new-password"
-            required
-          >
-        </div>
+</main>
 
-        <button
-          type="submit"
-          id="changePasswordButton"
-          class="settings-button"
-        >
-          パスワードを変更する
-        </button>
 
-      </form>
+<!-- フッター -->
+<footer>
+  <p>© 2026 OTO LINK</p>
+</footer>
 
-      <a href="index.html" class="settings-back">
-        ← ホームに戻る
-      </a>
-    </section>
 
-  </main>
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
 
-  <!-- フッター -->
-  <footer>
-    <p>© 2026 OTO LINK</p>
-  </footer>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="supabase.js"></script>
-  <script src="auth.js"></script>
+<!-- パスワード変更処理 -->
+<script>
+(function () {
+  "use strict";
 
-  <script>
-    (function () {
-      "use strict";
+  const supabase = window.OTO_SUPABASE;
 
-      const supabase = window.OTO_SUPABASE;
+  const form = document.getElementById("passwordChangeForm");
+  const submitButton = document.getElementById("passwordSubmit");
+  const message = document.getElementById("settingsMessage");
 
-      const form = document.getElementById("passwordForm");
-      const button = document.getElementById("changePasswordButton");
-      const message = document.getElementById("settingsMessage");
+  const currentPasswordInput =
+    document.getElementById("currentPassword");
 
-      const currentPasswordInput =
-        document.getElementById("currentPassword");
+  const newPasswordInput =
+    document.getElementById("newPassword");
 
-      const newPasswordInput =
-        document.getElementById("newPassword");
+  const confirmPasswordInput =
+    document.getElementById("confirmPassword");
 
-      const confirmPasswordInput =
-        document.getElementById("confirmPassword");
 
-      let currentUser = null;
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "settings-message " + type;
+  }
 
-      /* =========================
-         メッセージ表示
-      ========================= */
 
-      function showMessage(text, type) {
-        message.textContent = text;
-        message.className = "settings-message " + type;
-      }
+  async function initialize() {
+    await window.OTOAuth.ready;
 
-      /* =========================
-         ログイン状態の確認
-      ========================= */
+    const user = await window.OTOAuth.getCurrentUser();
 
-      async function initialize() {
-        const {
-          data: { session },
-          error
-        } = await supabase.auth.getSession();
+    if (!user) {
+      window.location.replace(
+        "login.html?returnTo=" +
+        encodeURIComponent("account-settings.html")
+      );
+      return;
+    }
 
-        if (error || !session?.user) {
-          const returnTo = "account-settings.html";
+    await window.OTOAuth.updateHeaderAccount();
+  }
 
-          location.href =
-            "login.html?returnTo=" +
-            encodeURIComponent(returnTo);
 
-          return;
-        }
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-        currentUser = session.user;
-      }
+    const currentPassword = currentPasswordInput.value;
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
 
-      /* =========================
-         パスワード変更
-      ========================= */
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      showMessage("すべての項目を入力してください。", "error");
+      return;
+    }
 
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+    if (newPassword !== confirmPassword) {
+      showMessage(
+        "新しいパスワードと確認用パスワードが一致しません。",
+        "error"
+      );
+      return;
+    }
 
-        if (!currentUser) {
-          showMessage(
-            "ログイン状態を確認できません。もう一度ログインしてください。",
-            "error"
-          );
-          return;
-        }
+    if (currentPassword === newPassword) {
+      showMessage(
+        "現在とは異なるパスワードを設定してください。",
+        "error"
+      );
+      return;
+    }
 
-        const currentPassword =
-          currentPasswordInput.value;
+    const user = await window.OTOAuth.getCurrentUser();
 
-        const newPassword =
-          newPasswordInput.value;
+    if (!user || !user.email) {
+      showMessage(
+        "ログイン状態を確認できません。再度ログインしてください。",
+        "error"
+      );
+      return;
+    }
 
-        const confirmPassword =
-          confirmPasswordInput.value;
+    submitButton.disabled = true;
+    submitButton.textContent = "変更しています...";
 
-        if (!currentPassword || !newPassword || !confirmPassword) {
-          showMessage(
-            "すべての項目を入力してください。",
-            "error"
-          );
-          return;
-        }
-
-        if (newPassword !== confirmPassword) {
-          showMessage(
-            "新しいパスワードと確認用パスワードが一致しません。",
-            "error"
-          );
-          return;
-        }
-
-        if (currentPassword === newPassword) {
-          showMessage(
-            "現在のパスワードとは異なるパスワードを設定してください。",
-            "error"
-          );
-          return;
-        }
-
-        if (!currentUser.email) {
-          showMessage(
-            "アカウントのメールアドレスを取得できませんでした。",
-            "error"
-          );
-          return;
-        }
-
-        button.disabled = true;
-        button.textContent = "変更しています...";
-
-        try {
-          /* 現在のパスワードで再認証 */
-          const { error: signInError } =
-            await supabase.auth.signInWithPassword({
-              email: currentUser.email,
-              password: currentPassword
-            });
-
-          if (signInError) {
-            console.error(
-              "パスワード再認証エラー:",
-              signInError
-            );
-
-            showMessage(
-              "現在のパスワードを確認できませんでした。入力内容を確認してください。",
-              "error"
-            );
-
-            return;
-          }
-
-          /* 新しいパスワードに更新 */
-          const { error: updateError } =
-            await supabase.auth.updateUser({
-              password: newPassword
-            });
-
-          if (updateError) {
-            console.error(
-              "パスワード更新エラー:",
-              updateError
-            );
-
-            showMessage(
-              "パスワードを変更できませんでした。パスワードの条件を確認してください。",
-              "error"
-            );
-
-            return;
-          }
-
-          showMessage(
-            "パスワードを変更しました。",
-            "success"
-          );
-
-          form.reset();
-
-        } catch (error) {
-          console.error(
-            "パスワード変更処理エラー:",
-            error
-          );
-
-          showMessage(
-            "通信エラーが発生しました。時間をおいてもう一度お試しください。",
-            "error"
-          );
-
-        } finally {
-          button.disabled = false;
-          button.textContent = "パスワードを変更する";
-        }
+    try {
+      const {
+        data: signInData,
+        error: signInError
+      } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword
       });
 
-      initialize();
+      if (signInError) {
+        showMessage(
+          "現在のパスワードが正しくありません。",
+          "error"
+        );
+        return;
+      }
 
-    })();
-  </script>
+      if (!signInData.user || signInData.user.id !== user.id) {
+        showMessage(
+          "アカウントを確認できませんでした。再度ログインしてください。",
+          "error"
+        );
+        return;
+      }
+
+      const {
+        error: updateError
+      } = await supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      if (updateError) {
+        console.error("パスワード変更エラー:", updateError);
+
+        showMessage(
+          "パスワードを変更できませんでした。入力内容を確認してください。",
+          "error"
+        );
+        return;
+      }
+
+      showMessage(
+        "パスワードを変更しました。",
+        "success"
+      );
+
+      form.reset();
+
+    } catch (error) {
+      console.error("パスワード変更処理エラー:", error);
+
+      showMessage(
+        "エラーが発生しました。時間をおいて再度お試しください。",
+        "error"
+      );
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "パスワードを変更する";
+    }
+  });
+
+
+  initialize();
+
+})();
+</script>
 
 </body>
 </html>
