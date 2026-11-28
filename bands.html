@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="favicon.png">
   <title>音楽活動を探す - OTO LINK</title>
   <link rel="stylesheet" href="style.css">
 
@@ -320,56 +319,6 @@ function normalizeActivityPost(row) {
   };
 }
 
-async function renderHeaderAccount() {
-  const headerAccount = document.getElementById("headerAccount");
-
-  currentUser = await window.OTOAuth.getCurrentUser();
-
-  if (!currentUser) {
-    headerAccount.innerHTML = `
-      <a href="login.html">ログイン</a>
-      <a href="signup.html">新規登録</a>
-    `;
-
-    return;
-  }
-
-  let displayName = "マイページ";
-
-  try {
-    const profileResult = await window.OTO_SUPABASE
-      .from("profiles")
-      .select("data")
-      .eq("id", currentUser.id)
-      .maybeSingle();
-
-    const profile = profileResult.data?.data || null;
-
-    if (profile) {
-      displayName =
-        profile.nickname ||
-        profile.name ||
-        profile.displayName ||
-        "マイページ";
-    }
-  } catch (error) {
-    console.error("プロフィールを取得できませんでした。", error);
-  }
-
-  headerAccount.innerHTML = `
-    <a href="profile.html">${escapeHtml(displayName)}</a>
-    <button type="button" id="logoutButton">ログアウト</button>
-  `;
-
-  document.getElementById("logoutButton").addEventListener(
-    "click",
-    async function() {
-      await window.OTOAuth.logout();
-      window.location.href = "index.html";
-    }
-  );
-}
-
 function updatePostCta() {
   if (currentUser) {
     postCta.href = "activity-create.html";
@@ -626,7 +575,8 @@ searchInput.addEventListener("input", displayActivities);
 
 async function initializePage() {
   await window.OTOAuth.ready;
-  await renderHeaderAccount();
+
+  currentUser = await window.OTOAuth.getCurrentUser();
 
   updatePostCta();
 
