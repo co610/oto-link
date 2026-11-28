@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>音楽活動を投稿 - OTO LINK</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -275,19 +275,14 @@ function configureMediaInput(inputId, nameId, kind) {
 }
 
 /*
-  Storageに保存するファイル名を安全な形式にする。
-  日本語のファイル名は残し、パスとして問題になる文字を置き換える。
+  Storageに保存するファイル名を半角英数字にする。
+  元のファイル名は投稿データ側に保存する。
 */
 function createSafeFileName(fileName) {
-  const originalName = String(fileName || "media").trim();
+  const match = String(fileName || "").match(/\.([a-zA-Z0-9]{1,10})$/);
+  const extension = match ? "." + match[1].toLowerCase() : "";
 
-  const safeName = originalName
-    .replace(/[\/\\?%*:|"<>]/g, "_")
-    .replace(/[\u0000-\u001f]/g, "_")
-    .replace(/[^\w.\-()ぁ-んァ-ヶ一-龠]/g, "_")
-    .slice(-100);
-
-  return safeName || "media";
+  return "upload" + extension;
 }
 
 async function uploadActivityMedia(userId, postId, file, kind) {
