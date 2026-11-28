@@ -223,6 +223,9 @@
       <a href="profile-detail.html?id=${encodeURIComponent(currentUser.id)}">
         ${escapeHtml(displayName)}
       </a>
+      <a href="account-settings.html">
+        アカウント設定
+      </a>
       <button type="button" data-oto-action="logout">
         ログアウト
       </button>
