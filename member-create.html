@@ -275,14 +275,13 @@ function safeHttpUrl(value) {
   return "";
 }
 
-// Storageのパスに使用するファイル名を整える
+// Storageに保存するファイル名を半角英数字にする
+// 元のファイル名は投稿データ側に保存する
 function sanitizeAudioFileName(fileName) {
-  const safeName = String(fileName || "audio")
-    .replace(/[\/\\?%*:|"<>]/g, "_")
-    .replace(/[\u0000-\u001f]/g, "_")
-    .trim();
+  const match = String(fileName || "").match(/\.([a-zA-Z0-9]{1,10})$/);
+  const extension = match ? "." + match[1].toLowerCase() : "";
 
-  return safeName || "audio";
+  return "upload" + extension;
 }
 
 function renderLoginRequired() {
@@ -546,13 +545,13 @@ function setupMemberForm() {
     try {
       // 音声ファイルをSupabase Storageにアップロード
       if (audioFile) {
-        const safeFileName =
+        const safeName =
           sanitizeAudioFileName(audioFile.name);
 
         audioPath =
           activeUser.id + "/" +
           postId + "/" +
-          safeFileName;
+          Date.now() + "_" + safeName;
 
         const {
           error: uploadError
