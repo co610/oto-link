@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="OTO LINKのアカウント設定">
   <title>アカウント設定 | OTO LINK</title>
-
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
 
@@ -124,6 +123,46 @@
       text-decoration: underline;
     }
 
+    .danger-section {
+      border-color: #e7caca;
+    }
+
+    .danger-section h2 {
+      color: #b42318;
+    }
+
+    .danger-warning {
+      padding: 15px;
+      margin-bottom: 22px;
+      background: #fff5f5;
+      border: 1px solid #f0d0d0;
+      border-radius: 7px;
+      color: #8f2020;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .danger-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 7px;
+      background: #b42318;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .danger-submit:hover {
+      background: #8f1d15;
+    }
+
+    .danger-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     @media (max-width: 600px) {
       .settings-section {
         padding: 22px 18px;
@@ -134,7 +173,6 @@
 
 <body>
 
-<!-- ヘッダー -->
 <header>
   <a href="index.html" class="logo">OTO LINK</a>
 
@@ -147,7 +185,6 @@
       </summary>
 
       <div class="global-search-panel">
-
         <a href="bands.html" class="global-search-card">
           <span class="global-search-icon" aria-hidden="true">01</span>
           <span class="global-search-text">
@@ -183,7 +220,6 @@
           </span>
           <span class="global-search-arrow" aria-hidden="true">→</span>
         </a>
-
       </div>
     </details>
 
@@ -197,8 +233,6 @@
   </div>
 </header>
 
-
-<!-- メイン -->
 <main class="account-settings">
 
   <div class="settings-header">
@@ -207,7 +241,6 @@
   </div>
 
   <section class="settings-section">
-
     <h2>パスワード変更</h2>
 
     <p class="settings-description">
@@ -260,9 +293,56 @@
         role="status"
         aria-live="polite"
       ></div>
-
     </form>
+  </section>
 
+  <section class="settings-section danger-section">
+    <h2>アカウント削除</h2>
+
+    <p class="settings-description">
+      OTO LINKのアカウントを削除します。
+      削除すると、アカウントに関連するプロフィールや投稿、
+      チャット情報なども削除されます。
+    </p>
+
+    <div class="danger-warning">
+      <strong>注意：この操作は取り消せません。</strong><br>
+      活動投稿・メンバー募集・ライブ告知、プロフィール、
+      DM、チャットの投稿、アップロードした音声・動画などが削除されます。
+      削除したデータは元に戻せません。
+      他の利用者も参加しているグループチャットは、
+      あなたの参加情報とあなたが送信した投稿のみを削除します。
+    </div>
+
+    <form id="deleteAccountForm">
+      <div class="settings-form-group">
+        <label for="deleteConfirmation">
+          確認のため「削除する」と入力してください
+        </label>
+        <input
+          type="text"
+          id="deleteConfirmation"
+          autocomplete="off"
+          placeholder="削除する"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="danger-submit"
+        id="deleteAccountButton"
+      >
+        アカウントを完全に削除する
+      </button>
+
+      <div
+        id="deleteAccountMessage"
+        class="settings-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </form>
   </section>
 
   <a href="index.html" class="settings-back">
@@ -271,21 +351,15 @@
 
 </main>
 
-
-<!-- フッター -->
 <footer>
   <p>© 2026 OTO LINK</p>
 </footer>
 
-
-<!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="supabase.js"></script>
 <script src="auth.js"></script>
 
-
-<!-- パスワード変更処理 -->
 <script>
 (function () {
   "use strict";
@@ -305,12 +379,17 @@
   const confirmPasswordInput =
     document.getElementById("confirmPassword");
 
+  const deleteForm = document.getElementById("deleteAccountForm");
+  const deleteButton = document.getElementById("deleteAccountButton");
+  const deleteConfirmation =
+    document.getElementById("deleteConfirmation");
+  const deleteMessage =
+    document.getElementById("deleteAccountMessage");
 
-  function showMessage(text, type) {
-    message.textContent = text;
-    message.className = "settings-message " + type;
+  function showMessage(element, text, type) {
+    element.textContent = text;
+    element.className = "settings-message " + type;
   }
-
 
   async function initialize() {
     await window.OTOAuth.ready;
@@ -328,7 +407,7 @@
     await window.OTOAuth.updateHeaderAccount();
   }
 
-
+  /* パスワード変更 */
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -337,12 +416,13 @@
     const confirmPassword = confirmPasswordInput.value;
 
     if (!currentPassword || !newPassword || !confirmPassword) {
-      showMessage("すべての項目を入力してください。", "error");
+      showMessage(message, "すべての項目を入力してください。", "error");
       return;
     }
 
     if (newPassword !== confirmPassword) {
       showMessage(
+        message,
         "新しいパスワードと確認用パスワードが一致しません。",
         "error"
       );
@@ -351,6 +431,7 @@
 
     if (currentPassword === newPassword) {
       showMessage(
+        message,
         "現在とは異なるパスワードを設定してください。",
         "error"
       );
@@ -361,6 +442,7 @@
 
     if (!user || !user.email) {
       showMessage(
+        message,
         "ログイン状態を確認できません。再度ログインしてください。",
         "error"
       );
@@ -380,48 +462,39 @@
       });
 
       if (signInError) {
-        showMessage(
-          "現在のパスワードが正しくありません。",
-          "error"
-        );
+        showMessage(message, "現在のパスワードが正しくありません。", "error");
         return;
       }
 
       if (!signInData.user || signInData.user.id !== user.id) {
         showMessage(
+          message,
           "アカウントを確認できませんでした。再度ログインしてください。",
           "error"
         );
         return;
       }
 
-      const {
-        error: updateError
-      } = await supabase.auth.updateUser({
-        password: newPassword
-      });
+      const { error: updateError } =
+        await supabase.auth.updateUser({ password: newPassword });
 
       if (updateError) {
         console.error("パスワード変更エラー:", updateError);
-
         showMessage(
+          message,
           "パスワードを変更できませんでした。入力内容を確認してください。",
           "error"
         );
         return;
       }
 
-      showMessage(
-        "パスワードを変更しました。",
-        "success"
-      );
-
+      showMessage(message, "パスワードを変更しました。", "success");
       form.reset();
 
     } catch (error) {
       console.error("パスワード変更処理エラー:", error);
-
       showMessage(
+        message,
         "エラーが発生しました。時間をおいて再度お試しください。",
         "error"
       );
@@ -432,6 +505,79 @@
     }
   });
 
+  /* アカウント削除 */
+  deleteForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (deleteConfirmation.value.trim() !== "削除する") {
+      showMessage(
+        deleteMessage,
+        "確認欄に「削除する」と正確に入力してください。",
+        "error"
+      );
+      deleteConfirmation.focus();
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "本当にアカウントを削除しますか？\n\n" +
+      "プロフィール、投稿、チャット情報などが削除されます。\n" +
+      "この操作は取り消せません。"
+    );
+
+    if (!confirmed) return;
+
+    const user = await window.OTOAuth.getCurrentUser();
+
+    if (!user) {
+      showMessage(
+        deleteMessage,
+        "ログイン状態を確認できません。再度ログインしてください。",
+        "error"
+      );
+      return;
+    }
+
+    deleteButton.disabled = true;
+    deleteConfirmation.disabled = true;
+    deleteButton.textContent = "アカウントを削除しています...";
+
+    try {
+      const { error } = await supabase.functions.invoke("delete-account");
+
+      if (error) {
+        console.error("アカウント削除エラー:", error);
+        throw new Error(
+          error.message ||
+          "削除処理に失敗しました。時間をおいて再度お試しください。"
+        );
+      }
+
+      showMessage(
+        deleteMessage,
+        "アカウントを削除しました。トップページに移動します。",
+        "success"
+      );
+
+      await supabase.auth.signOut({ scope: "local" });
+
+      window.location.replace("index.html");
+
+    } catch (error) {
+      console.error("アカウント削除処理エラー:", error);
+
+      showMessage(
+        deleteMessage,
+        error.message ||
+        "アカウントを削除できませんでした。時間をおいて再度お試しください。",
+        "error"
+      );
+
+      deleteButton.disabled = false;
+      deleteConfirmation.disabled = false;
+      deleteButton.textContent = "アカウントを完全に削除する";
+    }
+  });
 
   initialize();
 
