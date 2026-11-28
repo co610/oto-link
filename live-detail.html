@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ライブの詳細 - OTO LINK</title>
-  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="style.css">
   <style>
     .live-detail-page{width:min(900px,calc(100% - 40px));margin:45px auto 80px}
@@ -115,42 +115,6 @@ async function getProfileData(userId) {
     return null;
   }
   return result.data && result.data.data ? result.data.data : null;
-}
-
-async function renderHeaderAccount() {
-  const account = document.getElementById("headerAccount");
-  if (!account) return;
-
-  await window.OTOAuth.ready;
-  const currentUser = await window.OTOAuth.getCurrentUser();
-
-  if (!currentUser) {
-    account.innerHTML = '<a href="login.html">ログイン</a><a href="signup.html">新規登録</a>';
-    return;
-  }
-
-  const profile = await getProfileData(currentUser.id);
-  const displayName = profile && profile.name
-    ? profile.name
-    : (currentUser.user_metadata && currentUser.user_metadata.name) || "マイページ";
-
-  account.innerHTML =
-    '<a href="profile-detail.html?id=' + encodeURIComponent(currentUser.id) + '">' +
-    escapeHtml(displayName) +
-    '</a><a href="index.html" id="headerLogout">ログアウト</a>';
-
-  const logoutLink = document.getElementById("headerLogout");
-  if (logoutLink) {
-    logoutLink.addEventListener("click", async function(event) {
-      event.preventDefault();
-      try {
-        await window.OTOAuth.logout();
-        window.location.href = "index.html";
-      } catch (error) {
-        alert(error.message || "ログアウトできませんでした。");
-      }
-    });
-  }
 }
 
 function safeHttpUrl(value) {
@@ -385,7 +349,6 @@ async function openLiveEditForm(post) {
       alert("自分のライブ投稿だけ編集できます。ログイン状態も確認してください。");
       return;
     }
-
 
     const userIdAtStart = String(currentUser.id);
 
@@ -681,7 +644,6 @@ async function displayLiveDetail() {
 
 async function initLiveDetail() {
   await window.OTOAuth.ready;
-  await renderHeaderAccount();
   await displayLiveDetail();
 }
 
